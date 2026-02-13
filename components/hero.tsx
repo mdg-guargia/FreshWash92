@@ -1,5 +1,5 @@
-import type React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Sparkles, ArrowRight } from "lucide-react"
 
 export function Hero() {
@@ -43,76 +43,21 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative hidden lg:block">
-            <div className="relative w-full aspect-square max-w-lg mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl rotate-6" />
-              <div className="absolute inset-0 bg-card rounded-3xl shadow-2xl border border-border overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="grid grid-cols-3 gap-4 p-8">
-                    <CleaningIcon icon="spray" />
-                    <CleaningIcon icon="bucket" />
-                    <CleaningIcon icon="sparkle" />
-                    <CleaningIcon icon="mop" />
-                    <CleaningIcon icon="check" />
-                    <CleaningIcon icon="leaf" />
-                  </div>
-                </div>
-              </div>
+          <div className="relative hidden lg:flex items-center justify-center">
+            <div className="relative w-full max-w-md mx-auto">
+              <div className="absolute inset-0 bg-primary/10 rounded-full blur-3xl scale-110" />
+              <Image
+                src="/logo.png"
+                alt="FreshWash - Propre, net, sans stress"
+                width={500}
+                height={500}
+                className="relative w-full h-auto object-contain drop-shadow-2xl"
+                priority
+              />
             </div>
           </div>
         </div>
       </div>
     </section>
-  )
-}
-
-function CleaningIcon({ icon }: { icon: string }) {
-  const icons: Record<string, React.ReactNode> = {
-    spray: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path d="M8 6h8M9 3h6v3H9V3zM7 6v2a2 2 0 002 2h6a2 2 0 002-2V6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M8.5 10v10a1 1 0 001 1h5a1 1 0 001-1V10" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 8l2-2M4 4l2 2" strokeLinecap="round" />
-      </svg>
-    ),
-    bucket: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path d="M4 10h16v9a2 2 0 01-2 2H6a2 2 0 01-2-2v-9z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M6 10V6a2 2 0 012-2h8a2 2 0 012 2v4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M2 10h20" strokeLinecap="round" />
-      </svg>
-    ),
-    sparkle: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path d="M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13" strokeLinecap="round" />
-      </svg>
-    ),
-    mop: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path
-          d="M12 3v12M8 15h8M6 18v3M10 18v3M14 18v3M18 18v3M5 15h14v3H5v-3z"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-    check: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    leaf: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-        <path d="M12 21c-4-4-8-8-8-12a8 8 0 0116 0c0 4-4 8-8 12z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 21V9M8 13l4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  }
-
-  return (
-    <div className="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center text-primary p-4 hover:scale-110 transition-transform">
-      {icons[icon]}
-    </div>
   )
 }

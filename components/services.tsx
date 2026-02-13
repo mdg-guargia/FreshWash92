@@ -1,30 +1,22 @@
-import { Building2, Home, HardHat, Store, Users } from "lucide-react"
+import { Home, Briefcase, ArrowRight } from "lucide-react"
+import Link from "next/link"
 
 const services = [
   {
-    icon: Building2,
-    title: "Nettoyage de bureaux",
-    description: "Espaces de travail impeccables pour une productivité optimale.",
-  },
-  {
     icon: Home,
-    title: "Nettoyage d'immeubles",
-    description: "Parties communes et espaces partagés toujours propres.",
-  },
-  {
-    icon: HardHat,
-    title: "Nettoyage fin de chantier",
-    description: "Remise en état après travaux pour une livraison parfaite.",
-  },
-  {
-    icon: Store,
-    title: "Entretien commerces",
-    description: "Boutiques et locaux commerciaux accueillants pour vos clients.",
-  },
-  {
-    icon: Users,
     title: "Nettoyage particuliers",
-    description: "Service à domicile pour un intérieur toujours frais.",
+    description:
+      "Appartements, maisons, remise en état fin de bail ou grand ménage de printemps. Des formules adaptées du studio au T4 et plus.",
+    href: "/services#particuliers",
+    tags: ["Studio T1", "Famille T3-T4", "Grand Ménage", "Fin de bail"],
+  },
+  {
+    icon: Briefcase,
+    title: "Nettoyage professionnel",
+    description:
+      "Bureaux, commerces et espaces de travail entretenus régulièrement. Un environnement propre pour une productivité optimale.",
+    href: "/services#pro",
+    tags: ["Bureaux", "Commerces", "Hebdomadaire"],
   },
 ]
 
@@ -39,18 +31,33 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="group bg-card rounded-2xl p-6 shadow-sm border border-border hover:shadow-lg hover:border-primary/20 transition-all hover:-translate-y-1"
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {services.map((service) => (
+            <Link
+              key={service.title}
+              href={service.href}
+              className="group bg-card rounded-2xl p-8 shadow-sm border border-border hover:shadow-xl hover:border-primary/30 transition-all hover:-translate-y-1.5 flex flex-col"
             >
-              <div className="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/10 transition-colors">
-                <service.icon className="w-7 h-7 text-primary" />
+              <div className="w-16 h-16 bg-secondary rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors">
+                <service.icon className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
-              <p className="text-muted-foreground">{service.description}</p>
-            </div>
+              <h3 className="text-2xl font-bold text-foreground mb-3">{service.title}</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {service.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 bg-secondary text-secondary-foreground rounded-full text-xs font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-auto flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
+                Voir les forfaits
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </Link>
           ))}
         </div>
       </div>

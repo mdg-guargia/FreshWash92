@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Mail, Phone, MapPin } from "lucide-react"
 
 export function Footer() {
@@ -7,12 +8,16 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-10">
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">FW</span>
-              </div>
+            <Link href="/" className="flex items-center gap-1 mb-4">
+              <Image
+                src="/logo.png"
+                alt="FreshWash - Propre, net, sans stress"
+                width={48}
+                height={48}
+                className="w-12 h-12 object-contain"
+              />
               <span className="font-bold text-xl text-background">
-                FreshWash<span className="text-primary">92</span>
+                Fresh<span className="text-primary">Wash</span>
               </span>
             </Link>
             <p className="text-background/70 text-sm">

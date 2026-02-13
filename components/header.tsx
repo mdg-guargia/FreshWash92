@@ -2,28 +2,35 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Menu, X } from "lucide-react"
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navLinks = [
-    { href: "#services", label: "Services" },
-    { href: "#about", label: "À propos" },
-    { href: "#zones", label: "Zones" },
-    { href: "#contact", label: "Contact" },
+    { href: "/services", label: "Nos Forfaits" },
+    { href: "/#services", label: "Services" },
+    { href: "/#about", label: "À propos" },
+    { href: "/#zones", label: "Zones" },
+    { href: "/#contact", label: "Contact" },
   ]
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">FW</span>
-            </div>
+          <Link href="/" className="flex items-center gap-1">
+            <Image
+              src="/logo.png"
+              alt="FreshWash - Propre, net, sans stress"
+              width={48}
+              height={48}
+              className="w-10 h-10 md:w-12 md:h-12 object-contain"
+              priority
+            />
             <span className="font-bold text-lg md:text-xl text-foreground">
-              FreshWash<span className="text-primary">92</span>
+              Fresh<span className="text-primary">Wash</span>
             </span>
           </Link>
 
